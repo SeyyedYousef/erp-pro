@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="description" content="سیستم جامع مدیریت منابع سازمانی - آفلاین، چند شرکتی، هوشمند" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="manifest.json" />
+    <title>ERP Pro — سیستم سازمانی هوشمند</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/modules.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+</head>
+
+<body class="theme-dark" id="app-body">
+
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="splash-screen">
+        <div class="splash-logo">
+            <div class="splash-icon">
+                <svg viewBox="0 0 80 80" fill="none">
+                    <rect width="80" height="80" rx="20" fill="url(#splashGrad)" />
+                    <path d="M20 40 L40 20 L60 40 L40 60 Z" stroke="white" stroke-width="3" fill="none" />
+                    <circle cx="40" cy="40" r="8" fill="white" opacity="0.9" />
+                    <defs>
+                        <linearGradient id="splashGrad" x1="0" y1="0" x2="80" y2="80">
+                            <stop offset="0%" stop-color="#6366f1" />
+                            <stop offset="100%" stop-color="#8b5cf6" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <h1 class="splash-title">ERP Pro</h1>
+            <p class="splash-subtitle">سیستم سازمانی هوشمند</p>
+        </div>
+        <div class="splash-loader">
+            <div class="loader-bar">
+                <div class="loader-fill"></div>
+            </div>
+            <span class="loader-text">در حال بارگذاری...</span>
+        </div>
+    </div>
+
+    <!-- Company Selector Modal -->
+    <div id="company-selector" class="modal-overlay hidden">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <h2>انتخاب شرکت</h2>
+                <button class="btn-icon" id="close-company-modal"><i class="icon-x"></i></button>
+            </div>
+            <div id="company-list" class="company-list"></div>
+            <div class="modal-footer">
+                <button class="btn-primary full-width" id="add-company-btn">
+                    <i class="icon-plus"></i> افزودن شرکت جدید
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Company Modal -->
+    <div id="add-company-modal" class="modal-overlay hidden">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <h2>شرکت جدید</h2>
+                <button class="btn-icon" id="close-add-company"><i class="icon-x"></i></button>
+            </div>
+            <div class="form-group">
+                <label>نام شرکت</label>
+                <input type="text" id="new-company-name" class="form-input" placeholder="مثال: شرکت آلفا" />
+            </div>
+            <div class="form-group">
+                <label>نوع کسب‌وکار</label>
+                <select id="new-company-type" class="form-select">
+                    <option value="trading">بازرگانی</option>
+                    <option value="manufacturing">تولیدی</option>
+                    <option value="services">خدماتی</option>
+                    <option value="digital">دیجیتال</option>
+                    <option value="retail">خرده‌فروشی</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>ارز پیش‌فرض</label>
+                <select id="new-company-currency" class="form-select">
+                    <option value="AFN" selected>افغانی (AFN)</option>
+                    <option value="USD">دلار آمریکا (USD)</option>
+                    <option value="EUR">یورو (EUR)</option>
+                    <option value="AED">درهم (AED)</option>
+                    <option value="IRR">ریال ایران (IRR)</option>
+                </select>
+            </div>
+            <button class="btn-primary full-width mt-16" id="save-company-btn">ساخت شرکت</button>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app-container" class="app-container hidden">
+
+        <!-- Top Bar -->
+        <header class="top-bar" id="top-bar">
+            <button class="btn-icon" id="sidebar-toggle">
+                <span class="hamburger"><span></span><span></span><span></span></span>
+            </button>
+            <div class="top-bar-center">
+                <button class="company-switcher" id="company-switcher-btn">
+                    <span id="current-company-name">شرکت</span>
+                    <i class="icon-chevron-down"></i>
+                </button>
+            </div>
+            <div class="top-bar-actions">
+                <button class="btn-icon" onclick="window.SearchModule?.open()" title="جستجو (Ctrl+K)">
+                    <i class="icon-search">🔍</i>
+                </button>
+                <button class="btn-icon notif-btn" id="notif-btn">
+                    <i class="icon-bell"></i>
+                    <span class="notif-badge hidden" id="notif-badge">3</span>
+                </button>
+                <button class="btn-icon" id="theme-toggle">
+                    <i class="icon-sun" id="theme-icon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-overlay" id="sidebar-overlay"></div>
+            <div class="sidebar-content">
+                <div class="sidebar-logo">
+                    <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
+                        <rect width="40" height="40" rx="10" fill="url(#sidebarGrad)" />
+                        <path d="M10 20 L20 10 L30 20 L20 30 Z" stroke="white" stroke-width="2" fill="none" />
+                        <circle cx="20" cy="20" r="4" fill="white" />
+                        <defs>
+                            <linearGradient id="sidebarGrad" x1="0" y1="0" x2="40" y2="40">
+                                <stop offset="0%" stop-color="#6366f1" />
+                                <stop offset="100%" stop-color="#8b5cf6" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div>
+                        <span class="sidebar-app-name">ERP Pro</span>
+                        <span class="sidebar-version">نسخه ۱.۰</span>
+                    </div>
+                </div>
+                <div class="sidebar-company-info" id="sidebar-company-info">
+                    <div class="company-avatar" id="sidebar-company-avatar">ش</div>
+                    <div>
+                        <div class="company-name" id="sidebar-company-label">شرکت</div>
+                        <div class="company-type" id="sidebar-company-type">بازرگانی</div>
+                    </div>
+                </div>
+                <div class="sidebar-menu" id="sidebar-menu"></div>
+                <div class="sidebar-footer">
+                    <button class="sidebar-footer-btn" id="backup-btn">
+                        <i class="icon-download"></i> پشتیبان‌گیری
+                    </button>
+                    <button class="sidebar-footer-btn" id="settings-sidebar-btn">
+                        <i class="icon-settings"></i> تنظیمات
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Page Content -->
+        <main class="page-content" id="page-content">
+            <!-- Pages are rendered here dynamically -->
+        </main>
+
+        <!-- Bottom Tab Bar -->
+        <nav class="tab-bar" id="tab-bar">
+            <button class="tab-item active" data-tab="dashboard" id="tab-dashboard">
+                <i class="icon-home"></i>
+                <span>داشبورد</span>
+            </button>
+            <button class="tab-item" data-tab="finance" id="tab-finance">
+                <i class="icon-dollar"></i>
+                <span>مالی</span>
+            </button>
+            <button class="tab-item" data-tab="inventory" id="tab-inventory">
+                <i class="icon-box"></i>
+                <span>انبار</span>
+            </button>
+            <button class="tab-item tab-center" data-tab="crm" id="tab-crm">
+                <div class="tab-center-btn">
+                    <i class="icon-users"></i>
+                </div>
+                <span>فروش</span>
+            </button>
+            <button class="tab-item" data-tab="hr" id="tab-hr">
+                <i class="icon-briefcase"></i>
+                <span>منابع انسانی</span>
+            </button>
+            <button class="tab-item" data-tab="ai" id="tab-ai">
+                <i class="icon-cpu"></i>
+                <span>هوش مصنوعی</span>
+            </button>
+        </nav>
+
+        <!-- Notification Panel -->
+        <div class="notif-panel hidden" id="notif-panel">
+            <div class="notif-header">
+                <h3>اعلان‌ها</h3>
+                <button class="btn-text" id="clear-notifs">پاک کردن همه</button>
+            </div>
+            <div id="notif-list" class="notif-list"></div>
+        </div>
+
+    </div>
+
+    <!-- Global Toast -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Global FAB -->
+    <button class="fab hidden" id="global-fab">
+        <i class="icon-plus"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="js/db.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/modules/auth.js"></script>
+    <script src="js/modules/search.js"></script>
+    <script src="js/modules/dashboard.js"></script>
+    <script src="js/modules/finance.js"></script>
+    <script src="js/modules/reports.js"></script>
+    <script src="js/modules/inventory.js"></script>
+    <script src="js/modules/purchase.js"></script>
+    <script src="js/modules/crm.js"></script>
+    <script src="js/modules/hr.js"></script>
+    <script src="js/modules/ai.js"></script>
+    <script src="js/modules/calendar.js"></script>
+    <script src="js/modules/settings.js"></script>
+    <script src="js/firebase-sync.js"></script>
+    <script src="js/init.js"></script>
+</body>
+
+</html>
